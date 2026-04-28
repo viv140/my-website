@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Problem Solver</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">CPS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" onclick="showPage('home')" class="nav-link active" id="nav-home">Home</a>
+        <a href="#" onclick="showPage('post')" class="nav-link" id="nav-post">Post Problem</a>
+      </div>
+      <div class="nav-actions">
+        <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">
+          <i class="fa fa-moon" id="dark-icon"></i>
+        </button>
+        <button class="btn-post-nav" onclick="showPage('post')">
+          <i class="fa fa-plus"></i> Post Problem
+        </button>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#" onclick="showPage('home'); closeMenu()">Home</a>
+      <a href="#" onclick="showPage('post'); closeMenu()">Post Problem</a>
+    </div>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page active">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fa fa-people-group"></i> Community Powered</div>
+        <h1 class="hero-title">Got a Problem?<br/><span class="accent">We've Got Solutions.</span></h1>
+        <p class="hero-sub">Share your challenges, get real answers from real people. No jargon, no gatekeeping — just community help.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="showPage('post')"><i class="fa fa-plus"></i> Share Your Problem</button>
+          <button class="btn-ghost" onclick="scrollToProblems()"><i class="fa fa-arrow-down"></i> Browse Problems</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num" id="stat-problems">0</span><span class="stat-label">Problems</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num" id="stat-answers">0</span><span class="stat-label">Answers</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Categories</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card fc1"><i class="fa fa-heart-pulse"></i><span>Medical</span></div>
+        <div class="floating-card fc2"><i class="fa fa-graduation-cap"></i><span>Study</span></div>
+        <div class="floating-card fc3"><i class="fa fa-laptop-code"></i><span>IT</span></div>
+        <div class="floating-card fc4"><i class="fa fa-users"></i><span>Social</span></div>
+        <div class="hero-orb"></div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section" id="problems-section">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <i class="fa fa-search search-icon"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="Search problems…" oninput="filterProblems()" />
+          </div>
+          <div class="filter-chips" id="filter-chips">
+            <button class="chip active" data-cat="All" onclick="setFilter('All', this)">All</button>
+            <button class="chip cat-medical" data-cat="Medical" onclick="setFilter('Medical', this)"><i class="fa fa-heart-pulse"></i> Medical</button>
+            <button class="chip cat-study" data-cat="Study" onclick="setFilter('Study', this)"><i class="fa fa-graduation-cap"></i> Study</button>
+            <button class="chip cat-social" data-cat="Social" onclick="setFilter('Social', this)"><i class="fa fa-users"></i> Social</button>
+            <button class="chip cat-area" data-cat="Area" onclick="setFilter('Area', this)"><i class="fa fa-map-pin"></i> Area</button>
+            <button class="chip cat-entertainment" data-cat="Entertainment" onclick="setFilter('Entertainment', this)"><i class="fa fa-film"></i> Entertainment</button>
+            <button class="chip cat-it" data-cat="IT" onclick="setFilter('IT', this)"><i class="fa fa-laptop-code"></i> IT</button>
+          </div>
+        </div>
+        <div class="results-info" id="results-info"></div>
+        <div class="problems-grid" id="problems-grid"></div>
+        <div class="empty-state" id="empty-state" style="display:none">
+          <div class="empty-icon"><i class="fa fa-face-sad-tear"></i></div>
+          <h3>No problems found</h3>
+          <p>Try a different search or category, or be the first to post!</p>
+          <button class="btn-primary" onclick="showPage('post')">Post a Problem</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== POST PROBLEM PAGE ===== -->
+  <div id="page-post" class="page">
+    <div class="container page-container">
+      <div class="form-header">
+        <button class="back-btn" onclick="showPage('home')"><i class="fa fa-arrow-left"></i></button>
+        <div>
+          <h2 class="page-title">Share a Problem</h2>
+          <p class="page-sub">Describe what you're facing — the community will help.</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <div id="form-success" class="form-success" style="display:none">
+          <i class="fa fa-circle-check"></i>
+          <h3>Problem Posted!</h3>
+          <p>Your problem is live. The community will help soon.</p>
+          <button class="btn-primary" onclick="showPage('home')">View All Problems</button>
+        </div>
+        <form id="post-form" onsubmit="submitProblem(event)">
+          <div class="form-group">
+            <label class="form-label">Problem Title <span class="req">*</span></label>
+            <input type="text" id="form-title" class="form-input" placeholder="e.g. How to fix WiFi disconnecting every hour?" required maxlength="120" />
+            <span class="char-count" id="title-count">0/120</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description <span class="req">*</span></label>
+            <textarea id="form-desc" class="form-textarea" placeholder="Explain your problem in detail. The more context you give, the better answers you'll get." required maxlength="1000"></textarea>
+            <span class="char-count" id="desc-count">0/1000</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category <span class="req">*</span></label>
+              <select id="form-cat" class="form-select" required onchange="checkMedical()">
+                <option value="">Select a category…</option>
+                <option value="Medical">🩺 Medical</option>
+                <option value="Study">📚 Study</option>
+                <option value="Social">👥 Social</option>
+                <option value="Area">📍 Area</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="IT">💻 IT</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location <span class="optional">(optional)</span></label>
+              <input type="text" id="form-location" class="form-input" placeholder="e.g. Delhi, Mumbai…" />
+            </div>
+          </div>
+          <div class="medical-disclaimer" id="medical-disclaimer">
+            <i class="fa fa-triangle-exclamation"></i>
+            <p><strong>Disclaimer:</strong> This is not professional medical advice. Please consult a qualified doctor for any medical concerns.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-ghost" onclick="showPage('home')">Cancel</button>
+            <button type="submit" class="btn-primary"><i class="fa fa-paper-plane"></i> Post Problem</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DETAIL PAGE ===== -->
+  <div id="page-detail" class="page">
+    <div class="container page-container">
+      <button class="back-btn" onclick="showPage('home')"><i class="fa fa-arrow-left"></i> Back</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
